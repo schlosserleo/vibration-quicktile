@@ -11,10 +11,8 @@ AutoName: HapticTile
 
 RepoType: git
 Repo: https://git.twinkspace.org/Leo/vibration-quicktile.git
-
-# Uncomment for F-Droid Reproducible Builds once signed releases are live:
-# Binaries: https://github.com/schlosserleo/vibration-quicktile/releases/download/v%v/HapticTile-v%v.apk
-# AllowedAPKSigningKeys: <LOWERCASE_SHA256_FINGERPRINT_OF_YOUR_RELEASE_CERT>
+Binaries: 
+  https://github.com/schlosserleo/vibration-quicktile/releases/download/v%v/HapticTile-v%v.apk
 
 Builds:
   - versionName: 0.1.0
@@ -23,11 +21,8 @@ Builds:
     subdir: app
     gradle:
       - yes
-    # NOTE for F-Droid official buildserver reviewers:
-    # This project uses Gradle 9.9.4 + AGP 9.5.3 + JDK 25 Daemon Toolchain
-    # (gradle/gradle-daemon-jvm.properties) and compileSdk 37.2.
-    # If the F-Droid buildserver VM does not yet preinstall JDK 25, add a `sudo:`
-    # block here to install Temurin/OpenJDK 25 before Gradle runs offline.
+
+AllowedAPKSigningKeys: 010526a9f7ffb84311d069392fcffcb9e76a478636039b02a381b0687a3909ee
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags

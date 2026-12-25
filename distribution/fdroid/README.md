@@ -15,11 +15,10 @@ Already prepared in this repository:
 - **Ready-to-submit recipe**: `distribution/fdroid/org.twinkspace.vibrationtile.yml`.
 
 ### Steps to submit to official F-Droid
-1. Make sure `https://git.twinkspace.org/Leo/vibration-quicktile` is **public** and tag your first release (`git tag v0.1.0 && git push origin v0.1.0`).
-2. *(Optional but recommended)* Add 1–2 screenshots of the app + Quick Settings tile into `fastlane/metadata/android/en-US/images/phoneScreenshots/`.
+1. `https://git.twinkspace.org/Leo/vibration-quicktile` is public and release `v0.1.0` is published (bit-for-bit reproducible across NixOS and Ubuntu runners).
+2. *(Optional but recommended)* Add 1–2 screenshots of the app + Quick Settings tile into `fastlane/metadata/android/en-US/images/phoneScreenshots/` (and `de-DE/images/phoneScreenshots/`).
 3. Fork https://gitlab.com/fdroid/fdroiddata on GitLab.
-4. Copy `distribution/fdroid/org.twinkspace.vibrationtile.yml` to `metadata/org.twinkspace.vibrationtile.yml` in your `fdroiddata` fork.
-   - If you want **F-Droid Reproducible Builds** (signed with your own release key!), uncomment `Binaries:` and set `AllowedAPKSigningKeys:` to your release certificate's lowercase SHA-256 fingerprint (no colons).
+4. Copy `distribution/fdroid/org.twinkspace.vibrationtile.yml` to `metadata/org.twinkspace.vibrationtile.yml` in your `fdroiddata` fork (`Binaries:` and `AllowedAPKSigningKeys:` are already configured for F-Droid Reproducible Builds).
 5. Open a Merge Request on `fdroid/fdroiddata` (F-Droid's GitLab CI runs `fdroid lint`, `fdroid build`, and `checkapk` automatically!).
 
 ---
@@ -40,6 +39,7 @@ Already prepared in this repository:
 nix shell nixpkgs#fdroidserver -c ./scripts/build-fdroid-repo.sh \
   /path/to/output-dir \
   /path/to/fdroid-repo.p12 \
+  https://fdroid.twinkspace.org/repo \
   app/build/outputs/apk/release/HapticTile-v0.1.0.apk
 ```
 Then serve `/path/to/output-dir/repo` via HTTPS (e.g. Caddy/Nginx on `twinkspace.org`).

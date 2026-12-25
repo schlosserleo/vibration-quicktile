@@ -26,9 +26,11 @@ A lightweight Android Quick Settings Tile app to toggle system **Vibration & Hap
 ### F-Droid
 
 - **Self-hosted F-Droid repository (GitHub Pages):**
-  Add `https://schlosserleo.github.io/vibration-quicktile/fdroid/repo` to F-Droid, Droid-ify, or Neo Store (updated automatically on every signed release once `FDROID_KEYSTORE_*` secrets & GitHub Pages `gh-pages` branch are enabled).
+  Open https://schlosserleo.github.io/vibration-quicktile/ for the one-click F-Droid/Droid-ify/Neo Store import link, or add manually:
+  - **Repository URL:** `https://schlosserleo.github.io/vibration-quicktile/fdroid/repo`
+  - **SHA-256 Fingerprint:** `724C7B4D6F8EED052BD4429141AEECB48B298E2FBEB312D95237FD38CA34B3C9`
 - **Official F-Droid repository:**
-  Fastlane metadata (`fastlane/metadata/android/`), reproducible build flags (`dependenciesInfo` & `vcsInfo` disabled), and the ready-to-submit recipe (`distribution/fdroid/org.twinkspace.vibrationtile.yml`) are prepared — see [`distribution/fdroid/README.md`](distribution/fdroid/README.md).
+  Fastlane metadata (`fastlane/metadata/android/`), reproducible build flags (`dependenciesInfo` & `vcsInfo` disabled), and the ready-to-submit Reproducible Builds recipe (`distribution/fdroid/org.twinkspace.vibrationtile.yml`) are prepared — see [`distribution/fdroid/README.md`](distribution/fdroid/README.md).
 
 ### Direct APK Download
 
