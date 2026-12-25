@@ -1,11 +1,11 @@
 [versions]
-agp = "8.13.0"
-kotlin = "2.1.21"
-coreKtx = "1.15.0"
-lifecycleRuntimeKtx = "2.8.7"
-activityCompose = "1.10.1"
-composeBom = "2025.05.00"
-coroutines = "1.10.1"
+agp = "9.5.3"
+kotlin = "2.5.0"
+coreKtx = "1.20.0"
+lifecycleRuntimeKtx = "2.11.1"
+activityCompose = "1.13.1"
+composeBom = "2026.12.00"
+coroutines = "1.11.0"
 shizuku = "13.1.5"
 junit = "4.13.2"
 
@@ -28,5 +28,4 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

@@ -26,11 +26,11 @@
             };
           };
 
-          buildToolsVersion = "35.0.0";
+          buildToolsVersion = "37.0.0";
 
           androidComposition = pkgs.androidenv.composeAndroidPackages {
             buildToolsVersions = [ buildToolsVersion ];
-            platformVersions = [ "35" ];
+            platformVersions = [ "37.2" ];
             includeEmulator = false;
             includeSystemImages = false;
             includeNDK = false;
@@ -43,15 +43,14 @@
           default = pkgs.mkShell {
             packages = [
               androidSdk
-              pkgs.jdk17
-              pkgs.gradle
+              pkgs.jdk25
               pkgs.android-tools
             ];
 
             ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
             ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
-            JAVA_HOME = "${pkgs.jdk17}";
-            GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${aapt2Path}";
+            JAVA_HOME = "${pkgs.jdk25}";
+            GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${aapt2Path} -Dorg.gradle.project.android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE";
 
             shellHook = ''
               echo "HapticTile Android devShell ready (SDK: $ANDROID_HOME, JDK: $(java -version 2>&1 | head -n1))"

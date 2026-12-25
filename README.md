@@ -37,7 +37,7 @@ nix develop -c ./gradlew assembleDebug testDebugUnitTest
 ```
 
 ### With Android Studio
-Open the repository root in Android Studio and let Gradle sync. Ensure an Android SDK with API 35 is configured.
+Open the repository root in Android Studio and let Gradle sync. Ensure Android SDK Platform `37.2` is configured (uses Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, and JDK 25 Daemon toolchain).
 
 ### Install on a connected device
 ```bash

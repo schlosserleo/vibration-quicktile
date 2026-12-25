@@ -7,7 +7,6 @@ import android.content.ComponentName
 import android.content.Intent
 import android.database.ContentObserver
 import android.graphics.drawable.Icon
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -21,6 +20,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import org.twinkspace.vibrationtile.data.AndroidSystemSettingsAdapter
@@ -208,7 +208,7 @@ class MainActivity : ComponentActivity() {
 
     private fun openWriteSettingsPermission() {
         val intent = Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS).apply {
-            data = Uri.parse("package:$packageName")
+            data = "package:$packageName".toUri()
         }
         startActivity(intent)
     }

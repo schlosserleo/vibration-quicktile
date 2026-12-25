@@ -2,6 +2,7 @@ package org.twinkspace.vibrationtile.data
 
 import android.content.Context
 import android.os.Build
+import androidx.core.content.edit
 
 enum class ToggleScope(val settingKey: String) {
     FULL_VIBRATION_AND_HAPTICS("vibrate_on"),
@@ -27,13 +28,13 @@ class TogglePreferences(context: Context) {
     var toggleScope: ToggleScope
         get() = ToggleScope.fromStorage(prefs.getString(KEY_SCOPE, null))
         set(value) {
-            prefs.edit().putString(KEY_SCOPE, value.name).apply()
+            prefs.edit { putString(KEY_SCOPE, value.name) }
         }
 
     var hapticConfirmationOnEnable: Boolean
         get() = prefs.getBoolean(KEY_HAPTIC_CONFIRM, true)
         set(value) {
-            prefs.edit().putBoolean(KEY_HAPTIC_CONFIRM, value).apply()
+            prefs.edit { putBoolean(KEY_HAPTIC_CONFIRM, value) }
         }
 
     var lastWorkingMethod: BackendMethod?
@@ -41,7 +42,7 @@ class TogglePreferences(context: Context) {
             BackendMethod.entries.firstOrNull { it.name == raw }
         }
         set(value) {
-            prefs.edit().putString(KEY_LAST_METHOD, value?.name).apply()
+            prefs.edit { putString(KEY_LAST_METHOD, value?.name) }
         }
 
     companion object {
