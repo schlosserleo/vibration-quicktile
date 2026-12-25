@@ -33,6 +33,7 @@ android {
             minorApiLevel = 2
         }
     }
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "org.twinkspace.vibrationtile"

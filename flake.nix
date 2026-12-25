@@ -29,7 +29,10 @@
           buildToolsVersion = "37.0.0";
 
           androidComposition = pkgs.androidenv.composeAndroidPackages {
-            buildToolsVersions = [ buildToolsVersion ];
+            buildToolsVersions = [
+              "36.0.0"
+              buildToolsVersion
+            ];
             platformVersions = [ "37.2" ];
             includeEmulator = false;
             includeSystemImages = false;
