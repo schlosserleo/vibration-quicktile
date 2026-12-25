@@ -48,15 +48,10 @@ android {
         includeInBundle = false
     }
 
-    // Keep APK deterministic across checkouts for F-Droid reproducible builds
-    vcsInfo {
-        include = false
-    }
-
     signingConfigs {
         if (hasReleaseSigning) {
             create("release") {
-                storeFile = file(releaseStorePath)
+                storeFile = file(requireNotNull(releaseStorePath))
                 storePassword = releaseStorePassword
                 keyAlias = releaseKeyAlias
                 keyPassword = releaseKeyPassword
@@ -68,6 +63,10 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            // Keep APK deterministic across checkouts for F-Droid reproducible builds
+            vcsInfo {
+                include = false
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
