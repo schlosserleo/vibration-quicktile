@@ -1,0 +1,13 @@
+HapticTile fügt eine schlanke Kachel zu den Android-Schnelleinstellungen (Quick Settings) hinzu, mit der sich System-Vibration und Haptik direkt per Tipp ein- und ausschalten lassen – genau wie WLAN oder Bluetooth.
+
+Funktionen:
+* Ein-Tipp-Quick-Settings-Kachel mit Live-Synchronisation zu den Android-Systemeinstellungen
+* Klare Ein/Aus-Symbole, Sperrbildschirm-Unterstützung und optionales kurzes Bestätigungs-Feedback beim Einschalten
+* Langes Drücken auf die Kachel öffnet direkt die Einstellungen von HapticTile
+* „Zu Quick Settings hinzufügen“-Button ab Android 13
+* Schlichte Material-3-Oberfläche (Dynamic Color) auf Deutsch und Englisch
+* Keine Werbung, kein Tracking, keine Internet-Berechtigung
+
+Berechtigungen & Kompatibilität:
+* Auf Google Pixel und Standard-AOSP (ab Android 13) reicht die normale Android-Freigabe „Systemeinstellungen ändern“ (WRITE_SETTINGS), um den globalen Hauptschalter für Vibration & Haptik (vibrate_on) direkt umzuschalten.
+* Auf strengeren Hersteller-ROMs fällt HapticTile automatisch auf Shizuku (moderner UserService), einmaliges ADB WRITE_SECURE_SETTINGS, Root (su) oder den Modus „Nur Touch-Haptik“ (haptic_feedback_enabled) zurück.

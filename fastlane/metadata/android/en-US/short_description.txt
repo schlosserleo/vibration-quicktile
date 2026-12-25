@@ -1,0 +1,1 @@
+Quick Settings tile to toggle system vibration and haptics

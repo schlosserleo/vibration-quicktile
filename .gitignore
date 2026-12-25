@@ -9,8 +9,15 @@ build/
 *.class
 *.hprof
 
-# Local configuration (contains machine-specific SDK path)
+# Local configuration & signing secrets (NEVER commit!)
 local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.bks
+fdroid/
+!distribution/fdroid/
 
 # Android Studio / IntelliJ IDEA
 .idea/
@@ -19,8 +26,6 @@ local.properties
 captures/
 .externalNativeBuild/
 .cxx/
-*.jks
-*.keystore
 
 # Nix & direnv
 result

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: docker
+    container:
+      image: nixos/nix:latest
+    env:
+      NIX_CONFIG: experimental-features = nix-command flakes
+    steps:
+      - name: Checkout repository
+        env:
+          TOKEN: ${{ github.token }}
+          SERVER: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          git init --quiet .
+          auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 --wrap=0)"
+          git -c "http.extraHeader=Authorization: Basic $auth" \
+            fetch --quiet --depth=1 "$SERVER/$REPOSITORY.git" "$COMMIT"
+          git checkout --quiet FETCH_HEAD
+
+      - name: Run tests, lint, and debug build
+        run: |
+          nix develop --command ./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon

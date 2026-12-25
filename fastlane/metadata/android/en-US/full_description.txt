@@ -1,0 +1,13 @@
+HapticTile adds a lightweight Quick Settings tile to toggle Android's system Vibration & Haptics on or off directly from the Quick Settings shade — just like Wi-Fi or Bluetooth.
+
+Features:
+* One-tap Quick Settings tile with live synchronization to Android system settings
+* Distinct On/Off icons, lock-screen support, and optional short haptic confirmation pulse when re-enabled
+* Long-press the tile to jump straight to HapticTile settings
+* One-tap "Add to Quick Settings" button on Android 13+
+* Clean Material 3 (Dynamic Color) companion screen in English and German
+* Zero ads, zero analytics, zero internet permission
+
+Permissions & Compatibility:
+* On Google Pixel and standard AOSP builds (Android 13+), granting Android's standard "Modify system settings" (WRITE_SETTINGS) permission is sufficient to toggle the global Vibration & Haptics master switch (vibrate_on).
+* On stricter OEM ROMs that block direct writes to vibrate_on, HapticTile automatically falls back to Shizuku (modern UserService), one-time ADB WRITE_SECURE_SETTINGS, Root (su), or Touch-Haptics-only mode (haptic_feedback_enabled).

@@ -1,0 +1,5 @@
+Initial release of HapticTile:
+- Quick Settings tile to toggle global Vibration & Haptics (vibrate_on) or Touch Haptics (haptic_feedback_enabled)
+- Live sync via ContentObserver and one-tap tile addition on Android 13+
+- Direct WRITE_SETTINGS support on Pixel/AOSP with automatic Shizuku, ADB, and Root fallbacks
+- Material 3 Dynamic Color UI in German and English

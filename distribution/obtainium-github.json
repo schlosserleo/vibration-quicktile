@@ -1,0 +1,7 @@
+{
+  "id": "org.twinkspace.vibrationtile",
+  "url": "https://github.com/schlosserleo/vibration-quicktile",
+  "author": "schlosserleo",
+  "name": "HapticTile",
+  "additionalSettings": "{\"apkFilterRegEx\":\"HapticTile-v.*\\\\.apk\",\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\"}"
+}

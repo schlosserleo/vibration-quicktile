@@ -1,0 +1,5 @@
+Erstveröffentlichung von HapticTile:
+- Quick-Settings-Kachel zum Umschalten von Vibration & Haptik (vibrate_on) oder Touch-Haptik (haptic_feedback_enabled)
+- Live-Synchronisation via ContentObserver und 1-Tap-Hinzufügen ab Android 13
+- Direkter WRITE_SETTINGS-Zugriff auf Pixel/AOSP mit automatischem Shizuku-, ADB- und Root-Fallback
+- Material-3-Oberfläche (Dynamic Color) auf Deutsch und Englisch

@@ -1,0 +1,8 @@
+{
+  "id": "org.twinkspace.vibrationtile",
+  "url": "https://git.twinkspace.org/Leo/vibration-quicktile",
+  "author": "Leo",
+  "name": "HapticTile",
+  "overrideSource": "Forgejo",
+  "additionalSettings": "{\"apkFilterRegEx\":\"HapticTile-v.*\\\\.apk\",\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\"}"
+}

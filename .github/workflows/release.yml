@@ -1,0 +1,198 @@
+name: Release & F-Droid Repo
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      apk_name: ${{ steps.meta.outputs.apk_name }}
+      signed: ${{ steps.meta.outputs.signed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify tag matches versionName
+        id: meta
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          version="$(sed -nE 's/.*versionName\s*=\s*"([^"]+)".*/\1/p' app/build.gradle.kts | head -n1)"
+          vcode="$(sed -nE 's/.*versionCode\s*=\s*([0-9]+).*/\1/p' app/build.gradle.kts | head -n1)"
+          if [ "$REF_TYPE" = "tag" ] && [ "${REF_NAME#v}" != "$version" ]; then
+            echo "Tag $REF_NAME does not match versionName $version" >&2
+            exit 1
+          fi
+          tag="${REF_NAME}"
+          if [ "$REF_TYPE" != "tag" ]; then
+            tag="v${version}"
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "vcode=${vcode}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build, test, lint, and sign release APK
+        id: build
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYSTORE_FILE=""
+          cleanup() {
+            if [ -n "$KEYSTORE_FILE" ] && [ -f "$KEYSTORE_FILE" ]; then
+              rm -f "$KEYSTORE_FILE"
+            fi
+          }
+          trap cleanup EXIT
+
+          signed="false"
+          if [ -n "$KEYSTORE_B64" ]; then
+            KEYSTORE_FILE="$(mktemp "${RUNNER_TEMP}/haptictile-keystore.XXXXXX.jks")"
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$KEYSTORE_FILE"
+            export RELEASE_KEYSTORE_PATH="$KEYSTORE_FILE"
+            signed="true"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            echo "ERROR: ANDROID_KEYSTORE_BASE64 secret is required for tagged releases." >&2
+            exit 1
+          fi
+
+          ./gradlew testDebugUnitTest lintDebug assembleRelease --no-daemon
+
+          mkdir -p dist
+          if [ "$signed" = "true" ]; then
+            apk_name="HapticTile-${TAG}.apk"
+            cp app/build/outputs/apk/release/app-release.apk "dist/${apk_name}"
+          else
+            apk_name="HapticTile-${TAG}-unsigned.apk"
+            cp app/build/outputs/apk/release/app-release-unsigned.apk "dist/${apk_name}"
+          fi
+          (cd dist && sha256sum "${apk_name}" > "${apk_name}.sha256")
+          echo "apk_name=${apk_name}" >> "$GITHUB_OUTPUT"
+          echo "signed=${signed}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: haptictile-release
+          path: dist/*
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VCODE: ${{ steps.meta.outputs.vcode }}
+        run: |
+          changelog="fastlane/metadata/android/en-US/changelogs/${VCODE}.txt"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          elif [ -f "$changelog" ]; then
+            gh release create "$TAG" dist/* --title "HapticTile ${TAG}" --notes-file "$changelog"
+          else
+            gh release create "$TAG" dist/* --title "HapticTile ${TAG}" --generate-notes
+          fi
+
+  fdroid-repo:
+    needs: release
+    if: github.ref_type == 'tag' && needs.release.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check F-Droid keystore secret
+        id: check_secret
+        env:
+          FDROID_B64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$FDROID_B64" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "FDROID_KEYSTORE_BASE64 not set — skipping GitHub Pages F-Droid repo update."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check_secret.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        if: steps.check_secret.outputs.enabled == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Install fdroidserver
+        if: steps.check_secret.outputs.enabled == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fdroidserver
+
+      - name: Download signed release APKs and build F-Droid repository
+        if: steps.check_secret.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+          FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS }}
+          FDROID_KEY_PASSWORD: ${{ secrets.FDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYSTORE_FILE="$(mktemp "${RUNNER_TEMP}/fdroid-repo.XXXXXX.p12")"
+          trap 'rm -f "$KEYSTORE_FILE"' EXIT
+          printf '%s' "$FDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+
+          mkdir -p "${RUNNER_TEMP}/apks"
+          # Fetch all published signed HapticTile APKs from GitHub Releases
+          for tag in $(gh release list --limit 20 --json tagName --jq '.[].tagName'); do
+            gh release download "$tag" --pattern 'HapticTile-v*.apk' --dir "${RUNNER_TEMP}/apks" --clobber || true
+          done
+
+          bash scripts/build-fdroid-repo.sh \
+            "${RUNNER_TEMP}/fdroid-site" \
+            "$KEYSTORE_FILE" \
+            "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/fdroid/repo" \
+            "${RUNNER_TEMP}/apks"/*.apk
+
+      - name: Publish F-Droid repository to gh-pages branch
+        if: steps.check_secret.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          SITE_DIR="${RUNNER_TEMP}/fdroid-site"
+          mkdir -p "${RUNNER_TEMP}/pages/fdroid"
+          cp -r "${SITE_DIR}/repo" "${RUNNER_TEMP}/pages/fdroid/repo"
+          cp "${SITE_DIR}/index.html" "${RUNNER_TEMP}/pages/index.html"
+          touch "${RUNNER_TEMP}/pages/.nojekyll"
+
+          cd "${RUNNER_TEMP}/pages"
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update F-Droid repository for ${{ needs.release.outputs.tag }}"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
