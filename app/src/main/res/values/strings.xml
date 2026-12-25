@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HapticTile</string>
+    <string name="tile_label">Vibration</string>
+    <string name="tile_state_on">On</string>
+    <string name="tile_state_off">Off</string>
+    <string name="tile_needs_setup">Setup required</string>
+
+    <string name="status_enabled">Vibration &amp; haptics enabled</string>
+    <string name="status_disabled">Vibration &amp; haptics disabled</string>
+    <string name="status_touch_enabled">Touch haptics enabled</string>
+    <string name="status_touch_disabled">Touch haptics disabled</string>
+
+    <string name="backend_label">Active method: %1$s</string>
+    <string name="backend_direct">Direct system access</string>
+    <string name="backend_shizuku">Shizuku</string>
+    <string name="backend_root">Root (su)</string>
+    <string name="backend_none">Not configured</string>
+
+    <string name="section_quick_settings">Quick Settings Tile</string>
+    <string name="add_tile_button">Add to Quick Settings</string>
+    <string name="add_tile_manual_hint">Swipe down twice from the top, tap the pencil icon, and drag the Vibration tile into your panel.</string>
+    <string name="open_system_settings">Open Vibration settings</string>
+    <string name="tile_added_toast">Tile added to Quick Settings</string>
+    <string name="tile_already_added_toast">Tile is already in Quick Settings</string>
+
+    <string name="section_mode">Toggle Mode</string>
+    <string name="mode_full_title">All vibration &amp; haptics</string>
+    <string name="mode_full_desc">Toggles Android\'s global master switch (vibrate_on). Requires Shizuku, ADB secure permission, or Root on modern Android.</string>
+    <string name="mode_touch_title">Touch haptics only</string>
+    <string name="mode_touch_desc">Toggles touch feedback (haptic_feedback_enabled). Works without Shizuku or ADB using standard system settings permission.</string>
+
+    <string name="section_permissions">Permissions &amp; Backends</string>
+    <string name="perm_write_settings_title">Modify system settings</string>
+    <string name="perm_write_settings_desc">Required for touch haptics and direct system writes.</string>
+    <string name="perm_shizuku_title">Shizuku</string>
+    <string name="perm_shizuku_ready">Running &amp; authorized</string>
+    <string name="perm_shizuku_needs_auth">Running — tap to authorize</string>
+    <string name="perm_shizuku_not_running">Installed, but service is not running</string>
+    <string name="perm_shizuku_not_installed">Not installed (optional for global switch)</string>
+    <string name="perm_adb_title">ADB WRITE_SECURE_SETTINGS</string>
+    <string name="perm_adb_desc">One-time ADB grant; survives reboots on compatible ROMs.</string>
+
+    <string name="action_grant">Grant</string>
+    <string name="action_granted">Granted</string>
+    <string name="action_authorize">Authorize</string>
+    <string name="action_open_shizuku">Open Shizuku</string>
+    <string name="action_copy_adb">Copy ADB</string>
+    <string name="adb_copied_toast">ADB command copied to clipboard</string>
+    <string name="permission_required_toast">Grant Shizuku or Modify System Settings in HapticTile first</string>
+    <string name="toggle_failed_message">Could not write %1$s. Start Shizuku, grant permissions, or switch to Touch Haptics mode.</string>
+    <string name="haptic_feedback_on_enable">Vibrate briefly when turning on</string>
+</resources>

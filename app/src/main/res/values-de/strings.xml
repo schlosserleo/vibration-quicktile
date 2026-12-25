@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HapticTile</string>
+    <string name="tile_label">Vibration</string>
+    <string name="tile_state_on">Ein</string>
+    <string name="tile_state_off">Aus</string>
+    <string name="tile_needs_setup">Einrichten</string>
+
+    <string name="status_enabled">Vibration &amp; Haptik aktiv</string>
+    <string name="status_disabled">Vibration &amp; Haptik aus</string>
+    <string name="status_touch_enabled">Touch-Haptik aktiv</string>
+    <string name="status_touch_disabled">Touch-Haptik aus</string>
+
+    <string name="backend_label">Aktive Methode: %1$s</string>
+    <string name="backend_direct">Direkter Systemzugriff</string>
+    <string name="backend_shizuku">Shizuku</string>
+    <string name="backend_root">Root (su)</string>
+    <string name="backend_none">Nicht eingerichtet</string>
+
+    <string name="section_quick_settings">Schnelleinstellungen (Quick Settings)</string>
+    <string name="add_tile_button">Zu Quick Settings hinzufügen</string>
+    <string name="add_tile_manual_hint">Wische zweimal von oben herunter, tippe auf das Stift-Symbol und ziehe die Kachel „Vibration“ hinein.</string>
+    <string name="open_system_settings">Vibrations-Einstellungen öffnen</string>
+    <string name="tile_added_toast">Kachel zu Quick Settings hinzugefügt</string>
+    <string name="tile_already_added_toast">Kachel ist bereits in den Quick Settings</string>
+
+    <string name="section_mode">Schaltmodus</string>
+    <string name="mode_full_title">Komplette Vibration &amp; Haptik</string>
+    <string name="mode_full_desc">Schaltet Androids globalen Hauptschalter (vibrate_on). Benötigt auf aktuellem Android Shizuku, ADB oder Root.</string>
+    <string name="mode_touch_title">Nur Touch-Haptik</string>
+    <string name="mode_touch_desc">Schaltet haptisches Feedback (haptic_feedback_enabled). Läuft ohne Shizuku/ADB mit normaler Systemeinstellungs-Freigabe.</string>
+
+    <string name="section_permissions">Berechtigungen &amp; Backends</string>
+    <string name="perm_write_settings_title">Systemeinstellungen ändern</string>
+    <string name="perm_write_settings_desc">Nötig für Touch-Haptik und direkten Systemzugriff.</string>
+    <string name="perm_shizuku_title">Shizuku</string>
+    <string name="perm_shizuku_ready">Läuft &amp; freigegeben</string>
+    <string name="perm_shizuku_needs_auth">Läuft — zum Freigeben tippen</string>
+    <string name="perm_shizuku_not_running">Installiert, aber Dienst läuft nicht</string>
+    <string name="perm_shizuku_not_installed">Nicht installiert (optional für Hauptschalter)</string>
+    <string name="perm_adb_title">ADB WRITE_SECURE_SETTINGS</string>
+    <string name="perm_adb_desc">Einmalige Freigabe per ADB; überlebt Neustarts auf kompatiblen ROMs.</string>
+
+    <string name="action_grant">Freigeben</string>
+    <string name="action_granted">Aktiv</string>
+    <string name="action_authorize">Erlauben</string>
+    <string name="action_open_shizuku">Shizuku öffnen</string>
+    <string name="action_copy_adb">ADB kopieren</string>
+    <string name="adb_copied_toast">ADB-Befehl in Zwischenablage kopiert</string>
+    <string name="permission_required_toast">Bitte zuerst Shizuku oder Systemeinstellungen in HapticTile freigeben</string>
+    <string name="toggle_failed_message">%1$s konnte nicht geändert werden. Starte Shizuku, erteile Berechtigungen oder wechsle auf Touch-Haptik.</string>
+    <string name="haptic_feedback_on_enable">Beim Einschalten kurz vibrieren</string>
+</resources>
