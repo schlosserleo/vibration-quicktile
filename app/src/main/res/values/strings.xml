@@ -26,20 +26,20 @@
 
     <string name="section_mode">Toggle Mode</string>
     <string name="mode_full_title">All vibration &amp; haptics</string>
-    <string name="mode_full_desc">Toggles Android\'s global master switch (vibrate_on). Requires Shizuku, ADB secure permission, or Root on modern Android.</string>
+    <string name="mode_full_desc">Toggles Android\'s global master switch (vibrate_on). Works directly via Modify System Settings on Pixel/AOSP, with Shizuku/ADB/Root fallback for stricter OEM ROMs.</string>
     <string name="mode_touch_title">Touch haptics only</string>
     <string name="mode_touch_desc">Toggles touch feedback (haptic_feedback_enabled). Works without Shizuku or ADB using standard system settings permission.</string>
 
     <string name="section_permissions">Permissions &amp; Backends</string>
     <string name="perm_write_settings_title">Modify system settings</string>
-    <string name="perm_write_settings_desc">Required for touch haptics and direct system writes.</string>
-    <string name="perm_shizuku_title">Shizuku</string>
+    <string name="perm_write_settings_desc">Primary permission — sufficient on Pixel and standard AOSP for both modes.</string>
+    <string name="perm_shizuku_title">Shizuku (optional fallback)</string>
     <string name="perm_shizuku_ready">Running &amp; authorized</string>
-    <string name="perm_shizuku_needs_auth">Running — tap to authorize</string>
+    <string name="perm_shizuku_needs_auth">Running — tap to authorize if needed</string>
     <string name="perm_shizuku_not_running">Installed, but service is not running</string>
-    <string name="perm_shizuku_not_installed">Not installed (optional for global switch)</string>
-    <string name="perm_adb_title">ADB WRITE_SECURE_SETTINGS</string>
-    <string name="perm_adb_desc">One-time ADB grant; survives reboots on compatible ROMs.</string>
+    <string name="perm_shizuku_not_installed">Not installed (only needed if direct write is blocked)</string>
+    <string name="perm_adb_title">ADB WRITE_SECURE_SETTINGS (optional)</string>
+    <string name="perm_adb_desc">Only needed on OEM ROMs that block direct WRITE_SETTINGS access.</string>
 
     <string name="action_grant">Grant</string>
     <string name="action_granted">Granted</string>

@@ -12,6 +12,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.util.Log
 import android.widget.Toast
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -66,6 +67,7 @@ class VibrationTileService : TileService() {
             try {
                 when (val result = controller.toggle(scope)) {
                     is ToggleResult.Success -> {
+                        Log.d(TAG, "Toggled ${scope.settingKey} -> ${result.newValue} via ${result.method}")
                         prefs.lastWorkingMethod = result.method
                         refreshTile(overrideEnabled = result.newValue)
                         if (result.newValue && prefs.hapticConfirmationOnEnable) {
@@ -157,6 +159,8 @@ class VibrationTileService : TileService() {
     }
 
     companion object {
+        private const val TAG = "VibrationTileService"
+
         fun requestTileUpdate(context: Context) {
             runCatching {
                 requestListeningState(

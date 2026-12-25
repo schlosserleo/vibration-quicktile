@@ -347,7 +347,22 @@ private fun PermissionsCard(
                 style = MaterialTheme.typography.titleMedium,
             )
 
-            // 1. Shizuku
+            // 1. WRITE_SETTINGS (sufficient on Pixel / AOSP Android 13+)
+            PermissionRow(
+                title = stringResource(R.string.perm_write_settings_title),
+                subtitle = stringResource(R.string.perm_write_settings_desc),
+                granted = state.canWriteSettings,
+                actionLabel = if (state.canWriteSettings) {
+                    stringResource(R.string.action_granted)
+                } else {
+                    stringResource(R.string.action_grant)
+                },
+                onAction = onGrantWriteSettings,
+            )
+
+            HorizontalDivider()
+
+            // 2. Shizuku (optional fallback for restricted OEM ROMs)
             val shizukuSubtitle = when (state.shizukuState) {
                 ShizukuState.READY -> stringResource(R.string.perm_shizuku_ready)
                 ShizukuState.PERMISSION_REQUIRED -> stringResource(R.string.perm_shizuku_needs_auth)
@@ -365,21 +380,6 @@ private fun PermissionsCard(
                     ShizukuState.NOT_INSTALLED -> null
                 },
                 onAction = onShizukuAction,
-            )
-
-            HorizontalDivider()
-
-            // 2. WRITE_SETTINGS
-            PermissionRow(
-                title = stringResource(R.string.perm_write_settings_title),
-                subtitle = stringResource(R.string.perm_write_settings_desc),
-                granted = state.canWriteSettings,
-                actionLabel = if (state.canWriteSettings) {
-                    stringResource(R.string.action_granted)
-                } else {
-                    stringResource(R.string.action_grant)
-                },
-                onAction = onGrantWriteSettings,
             )
 
             HorizontalDivider()

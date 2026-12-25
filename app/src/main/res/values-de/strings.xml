@@ -26,20 +26,20 @@
 
     <string name="section_mode">Schaltmodus</string>
     <string name="mode_full_title">Komplette Vibration &amp; Haptik</string>
-    <string name="mode_full_desc">Schaltet Androids globalen Hauptschalter (vibrate_on). Benötigt auf aktuellem Android Shizuku, ADB oder Root.</string>
+    <string name="mode_full_desc">Schaltet Androids globalen Hauptschalter (vibrate_on). Funktioniert auf Pixel/AOSP direkt über „Systemeinstellungen ändern“, mit Shizuku/ADB/Root-Fallback für strengere OEM-ROMs.</string>
     <string name="mode_touch_title">Nur Touch-Haptik</string>
     <string name="mode_touch_desc">Schaltet haptisches Feedback (haptic_feedback_enabled). Läuft ohne Shizuku/ADB mit normaler Systemeinstellungs-Freigabe.</string>
 
     <string name="section_permissions">Berechtigungen &amp; Backends</string>
     <string name="perm_write_settings_title">Systemeinstellungen ändern</string>
-    <string name="perm_write_settings_desc">Nötig für Touch-Haptik und direkten Systemzugriff.</string>
-    <string name="perm_shizuku_title">Shizuku</string>
+    <string name="perm_write_settings_desc">Hauptberechtigung — reicht auf Pixel und Standard-AOSP bereits für beide Modi.</string>
+    <string name="perm_shizuku_title">Shizuku (optionaler Fallback)</string>
     <string name="perm_shizuku_ready">Läuft &amp; freigegeben</string>
-    <string name="perm_shizuku_needs_auth">Läuft — zum Freigeben tippen</string>
+    <string name="perm_shizuku_needs_auth">Läuft — bei Bedarf zum Freigeben tippen</string>
     <string name="perm_shizuku_not_running">Installiert, aber Dienst läuft nicht</string>
-    <string name="perm_shizuku_not_installed">Nicht installiert (optional für Hauptschalter)</string>
-    <string name="perm_adb_title">ADB WRITE_SECURE_SETTINGS</string>
-    <string name="perm_adb_desc">Einmalige Freigabe per ADB; überlebt Neustarts auf kompatiblen ROMs.</string>
+    <string name="perm_shizuku_not_installed">Nicht installiert (nur nötig falls Direktzugriff blockiert wird)</string>
+    <string name="perm_adb_title">ADB WRITE_SECURE_SETTINGS (optional)</string>
+    <string name="perm_adb_desc">Nur auf OEM-ROMs nötig, die den direkten WRITE_SETTINGS-Zugriff blockieren.</string>
 
     <string name="action_grant">Freigeben</string>
     <string name="action_granted">Aktiv</string>

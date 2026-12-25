@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.Settings
+import android.util.Log
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -53,9 +54,12 @@ class AndroidSystemSettingsAdapter(context: Context) : SystemSettingsAdapter {
         }.getOrDefault(defaultValue)
 
     override fun putSystemIntDirect(key: String, value: Int): Boolean =
-        runCatching {
+        try {
             Settings.System.putInt(appContext.contentResolver, key, value)
-        }.getOrDefault(false)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Direct putSystemInt($key=$value) failed: ${t.javaClass.simpleName}: ${t.message}")
+            false
+        }
 
     override fun canWriteSystemSettings(): Boolean =
         runCatching { Settings.System.canWrite(appContext) }.getOrDefault(false)
@@ -88,6 +92,7 @@ class AndroidSystemSettingsAdapter(context: Context) : SystemSettingsAdapter {
         }
 
     companion object {
+        private const val TAG = "VibrationBackend"
         private val ALLOWED_KEYS = setOf("vibrate_on", "haptic_feedback_enabled")
         private val SU_PATHS = listOf(
             "/system/bin/su",

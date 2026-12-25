@@ -20,7 +20,6 @@ class VibrationController(
         lastWorkingMethod: BackendMethod? = null,
     ): BackendMethod {
         val canDirectWrite = settings.canWriteSystemSettings()
-        val hasSecure = settings.hasWriteSecureSettings()
         val shizukuReady = shizuku.getState() == ShizukuState.READY
         val rootReady = settings.isRootAvailable()
 
@@ -33,11 +32,11 @@ class VibrationController(
             }
 
             ToggleScope.FULL_VIBRATION_AND_HAPTICS -> when {
-                lastWorkingMethod == BackendMethod.DIRECT && canDirectWrite -> BackendMethod.DIRECT
-                canDirectWrite && hasSecure -> BackendMethod.DIRECT
+                lastWorkingMethod == BackendMethod.SHIZUKU && shizukuReady -> BackendMethod.SHIZUKU
+                lastWorkingMethod == BackendMethod.ROOT && rootReady -> BackendMethod.ROOT
+                canDirectWrite -> BackendMethod.DIRECT
                 shizukuReady -> BackendMethod.SHIZUKU
                 rootReady -> BackendMethod.ROOT
-                canDirectWrite -> BackendMethod.DIRECT
                 else -> BackendMethod.NONE
             }
         }

@@ -94,21 +94,38 @@ class VibrationControllerTest {
 
     @Test
     fun `predictedBackend selects best available method per scope`() {
-        val settings = FakeSystemSettingsAdapter(
+        val settingsWithDirect = FakeSystemSettingsAdapter(
             canWrite = true,
             hasSecure = false,
             rootAvailable = false,
         )
-        val shizukuReady = FakeShizukuAdapter(settings, ShizukuState.READY)
-        val controller = VibrationController(settings, shizukuReady)
+        val shizukuReady = FakeShizukuAdapter(settingsWithDirect, ShizukuState.READY)
+        val controller = VibrationController(settingsWithDirect, shizukuReady)
 
         assertEquals(
             BackendMethod.DIRECT,
             controller.predictedBackend(ToggleScope.TOUCH_HAPTICS_ONLY),
         )
         assertEquals(
-            BackendMethod.SHIZUKU,
+            BackendMethod.DIRECT,
             controller.predictedBackend(ToggleScope.FULL_VIBRATION_AND_HAPTICS),
+        )
+        assertEquals(
+            BackendMethod.SHIZUKU,
+            controller.predictedBackend(
+                ToggleScope.FULL_VIBRATION_AND_HAPTICS,
+                lastWorkingMethod = BackendMethod.SHIZUKU,
+            ),
+        )
+
+        val settingsWithoutDirect = FakeSystemSettingsAdapter(canWrite = false)
+        val controllerNoDirect = VibrationController(
+            settingsWithoutDirect,
+            FakeShizukuAdapter(settingsWithoutDirect, ShizukuState.READY),
+        )
+        assertEquals(
+            BackendMethod.SHIZUKU,
+            controllerNoDirect.predictedBackend(ToggleScope.FULL_VIBRATION_AND_HAPTICS),
         )
     }
 

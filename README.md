@@ -18,16 +18,16 @@ A lightweight Android Quick Settings Tile app to toggle system **Vibration & Hap
 - **Primary (Forgejo):** https://git.twinkspace.org/Leo/vibration-quicktile
 - **Mirror (GitHub):** https://github.com/schlosserleo/vibration-quicktile
 
-## Why Shizuku / ADB for the Global Switch?
+## Permissions & Device Compatibility
 
-Starting with modern Android (13+), the master *"Use vibration & haptics"* switch (`Settings.System.VIBRATE_ON`, key `vibrate_on`) is protected as a private system setting (`PRIVATE_SETTINGS`). Regular apps cannot write to it directly without elevated privileges:
-
-- **With Shizuku (recommended for Pixel / Stock Android 13–16):** Start Shizuku (e.g. via Wireless Debugging) and authorize **HapticTile** in the app.
-- **With one-time ADB grant (works on ROMs that allow `WRITE_SECURE_SETTINGS` for `vibrate_on`):**
-  ```bash
-  adb shell pm grant org.twinkspace.vibrationtile android.permission.WRITE_SECURE_SETTINGS
-  ```
-- **Without Shizuku or ADB:** Switch the mode in the app to **Touch Haptics only** (`haptic_feedback_enabled`) and grant *Modify system settings*.
+- **Standard / Pixel & AOSP (no Shizuku, no ADB, no Root required):** On Google Pixel (verified on Pixel 9a / Android 17) and standard AOSP builds, granting Android's built-in **Modify system settings** (`WRITE_SETTINGS`) permission is sufficient to toggle the global `vibrate_on` switch directly!
+- **Stricter OEM ROMs (automatic fallback):** If a vendor ROM blocks direct writes to `vibrate_on`, **HapticTile** automatically falls back to:
+  1. **Shizuku** (authorize HapticTile inside the app)
+  2. **One-time ADB grant:**
+     ```bash
+     adb shell pm grant org.twinkspace.vibrationtile android.permission.WRITE_SECURE_SETTINGS
+     ```
+  3. **Root (`su`)**, or switching to **Touch Haptics only** (`haptic_feedback_enabled`).
 
 ## Building
 
