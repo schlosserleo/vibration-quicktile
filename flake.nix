@@ -48,6 +48,8 @@
               androidSdk
               pkgs.jdk25
               pkgs.android-tools
+              pkgs.curl
+              pkgs.python3
             ];
 
             ANDROID_HOME = "${androidSdk}/libexec/android-sdk";

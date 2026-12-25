@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.meta.outputs.tag }}
-      apk_name: ${{ steps.meta.outputs.apk_name }}
-      signed: ${{ steps.meta.outputs.signed }}
+      apk_name: ${{ steps.build.outputs.apk_name }}
+      signed: ${{ steps.build.outputs.signed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -149,7 +149,7 @@ jobs:
         if: steps.check_secret.outputs.enabled == 'true'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fdroidserver
+          sudo apt-get install -y -qq fdroidserver apksigner
 
       - name: Download signed release APKs and build F-Droid repository
         if: steps.check_secret.outputs.enabled == 'true'

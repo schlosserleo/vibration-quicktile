@@ -50,9 +50,10 @@ Changelog: https://github.com/schlosserleo/vibration-quicktile/releases
 AutoName: HapticTile
 YAML
 
-# Repo icon
+# Repo icon (fdroidserver looks for repo_icon inside repo/icons/)
 if [ -f "$REPO_ROOT/fastlane/metadata/android/en-US/images/icon.png" ]; then
-  cp -f "$REPO_ROOT/fastlane/metadata/android/en-US/images/icon.png" "$OUT_DIR/repo/icon.png"
+  mkdir -p "$OUT_DIR/repo/icons"
+  cp -f "$REPO_ROOT/fastlane/metadata/android/en-US/images/icon.png" "$OUT_DIR/repo/icons/icon.png"
 fi
 
 # Generate temporary F-Droid config (never committed!)
