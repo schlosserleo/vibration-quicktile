@@ -235,7 +235,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun registerSettingsObserver() {
-        runCatching {
+        try {
             contentResolver.registerContentObserver(
                 Settings.System.getUriFor(ToggleScope.FULL_VIBRATION_AND_HAPTICS.settingKey),
                 false,
@@ -246,10 +246,14 @@ class MainActivity : ComponentActivity() {
                 false,
                 settingsObserver,
             )
+        } catch (_: Throwable) {
         }
     }
 
     private fun unregisterSettingsObserver() {
-        runCatching { contentResolver.unregisterContentObserver(settingsObserver) }
+        try {
+            contentResolver.unregisterContentObserver(settingsObserver)
+        } catch (_: Throwable) {
+        }
     }
 }

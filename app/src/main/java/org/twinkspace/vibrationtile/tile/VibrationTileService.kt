@@ -136,7 +136,7 @@ class VibrationTileService : TileService() {
     }
 
     private fun registerSettingsObserver() {
-        runCatching {
+        try {
             contentResolver.registerContentObserver(
                 Settings.System.getUriFor(ToggleScope.FULL_VIBRATION_AND_HAPTICS.settingKey),
                 false,
@@ -147,22 +147,27 @@ class VibrationTileService : TileService() {
                 false,
                 settingsObserver,
             )
+        } catch (_: Throwable) {
         }
     }
 
     private fun unregisterSettingsObserver() {
-        runCatching { contentResolver.unregisterContentObserver(settingsObserver) }
+        try {
+            contentResolver.unregisterContentObserver(settingsObserver)
+        } catch (_: Throwable) {
+        }
     }
 
     companion object {
         private const val TAG = "VibrationTileService"
 
         fun requestTileUpdate(context: Context) {
-            runCatching {
+            try {
                 requestListeningState(
                     context.applicationContext,
                     ComponentName(context.applicationContext, VibrationTileService::class.java),
                 )
+            } catch (_: Throwable) {
             }
         }
     }

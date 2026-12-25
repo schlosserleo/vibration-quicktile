@@ -80,7 +80,11 @@ class AndroidSystemSettingsAdapter(context: Context) : SystemSettingsAdapter {
                 val process = ProcessBuilder("su", "-c", "settings put system $key $value")
                     .redirectErrorStream(true)
                     .start()
-                process.inputStream.bufferedReader().use { it.readText() }
+                process.inputStream.bufferedReader().use { reader ->
+                    while (reader.readLine() != null) {
+                        // Drain output to avoid blocking child process
+                    }
+                }
                 val finished = process.waitFor(3, TimeUnit.SECONDS)
                 if (!finished) {
                     process.destroyForcibly()

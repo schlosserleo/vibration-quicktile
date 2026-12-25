@@ -90,7 +90,7 @@ class VibrationController(
         suspend fun playEnableFeedback(context: Context) {
             // Brief settle time so VibratorManagerService picks up vibrate_on=1 before buzzing
             delay(75)
-            runCatching {
+            try {
                 val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     context.getSystemService(VibratorManager::class.java)?.defaultVibrator
                 } else {
@@ -98,6 +98,7 @@ class VibrationController(
                     context.getSystemService(Vibrator::class.java)
                 }
                 vibrator?.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
+            } catch (_: Throwable) {
             }
         }
     }
