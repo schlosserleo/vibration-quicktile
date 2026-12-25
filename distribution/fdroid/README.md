@@ -11,15 +11,14 @@ This directory contains everything needed for both:
 Already prepared in this repository:
 - **100 % FOSS dependencies only** (AndroidX, Kotlin Coroutines, Shizuku API/Provider under MIT — zero Google Play Services / proprietary blobs).
 - **No proprietary APK metadata blocks**: `dependenciesInfo { includeInApk = false; includeInBundle = false }` and `vcsInfo { include = false }` are configured in `app/build.gradle.kts`.
-- **Fastlane metadata** (title, short & full descriptions, changelogs, 512x512 icon) in `fastlane/metadata/android/{en-US,de-DE}/`.
+- **Fastlane metadata** (title, short & full descriptions, changelogs, 512x512 icon, and Pixel 9a screenshots) in `fastlane/metadata/android/{en-US,de-DE}/`.
 - **Ready-to-submit recipe**: `distribution/fdroid/org.twinkspace.vibrationtile.yml`.
 
 ### Steps to submit to official F-Droid
-1. `https://git.twinkspace.org/Leo/vibration-quicktile` is public and release `v0.1.0` is published (bit-for-bit reproducible across NixOS and Ubuntu runners).
-2. *(Optional but recommended)* Add 1–2 screenshots of the app + Quick Settings tile into `fastlane/metadata/android/en-US/images/phoneScreenshots/` (and `de-DE/images/phoneScreenshots/`).
-3. Fork https://gitlab.com/fdroid/fdroiddata on GitLab.
-4. Copy `distribution/fdroid/org.twinkspace.vibrationtile.yml` to `metadata/org.twinkspace.vibrationtile.yml` in your `fdroiddata` fork (`Binaries:` and `AllowedAPKSigningKeys:` are already configured for F-Droid Reproducible Builds).
-5. Open a Merge Request on `fdroid/fdroiddata` (F-Droid's GitLab CI runs `fdroid lint`, `fdroid build`, and `checkapk` automatically!).
+1. `https://git.twinkspace.org/Leo/vibration-quicktile` is public, release `v0.1.0` is published (bit-for-bit reproducible across NixOS and Ubuntu runners), and DE/EN screenshots are in `fastlane/metadata/android/{en-US,de-DE}/images/phoneScreenshots/`.
+2. Fork https://gitlab.com/fdroid/fdroiddata on GitLab.
+3. Copy `distribution/fdroid/org.twinkspace.vibrationtile.yml` to `metadata/org.twinkspace.vibrationtile.yml` in your `fdroiddata` fork (`Binaries:` and `AllowedAPKSigningKeys:` are already configured for F-Droid Reproducible Builds).
+4. Open a Merge Request on `fdroid/fdroiddata` (F-Droid's GitLab CI runs `fdroid lint`, `fdroid build`, and `checkapk` automatically!).
 
 ---
 
